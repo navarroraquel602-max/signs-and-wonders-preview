@@ -104,10 +104,10 @@ c=1.-exp(-c*1.25);float a=clamp(max(c.r,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(c
   function opening() {
     let seenIt = false; try { seenIt = sessionStorage.getItem('sw-open'); sessionStorage.setItem('sw-open', '1'); } catch {}
     if (paused || seenIt || !$('home').classList.contains('active')) return;
-    const o = document.createElement('div'); o.className = 'opening'; o.setAttribute('aria-hidden', 'true'); const n = document.createElement('p'); n.textContent = 'Signs & Wonders'; split(n); n.removeAttribute('aria-label'); o.append(n);
+    const o = document.createElement('div'); o.className = 'opening'; o.setAttribute('aria-hidden', 'true'); o.append($('logoArt').content.cloneNode(true));
     document.body.append(o); document.body.classList.add('intro'); power = 0; introAt = performance.now(); scrollTo(0, 0); measure();
     let over = false; const end = () => { if (over) return; over = true; flare = .7; o.classList.add('bye'); document.body.classList.remove('intro'); const b = document.querySelector('#home .altar.main').getBoundingClientRect(); burst(b.left + b.width / 2, b.top, 60, 3); measure(); replay(); setTimeout(() => o.remove(), 900); };
-    o.addEventListener('click', end); addEventListener('keydown', end, { once: true }); setTimeout(end, 3000);
+    o.addEventListener('click', end); addEventListener('keydown', end, { once: true }); setTimeout(end, 3600);
   }
   function replay() { const h = document.querySelector('.page.active .hero h1,.page.active .page-heading h1,.page.active .give-hero h1'); if (!h) return; h.classList.remove('rise'); void h.offsetWidth; h.classList.add('rise'); }
 
