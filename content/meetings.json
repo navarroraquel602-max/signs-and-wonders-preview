@@ -1,0 +1,8 @@
+[
+  { "id": "prayer-tue", "day": 2, "time": "03:00", "en": "Early morning prayer", "es": "Oración de madrugada", "noteEn": "", "noteEs": "", "link": "", "status": "draft" },
+  { "id": "study-tue", "day": 2, "time": "09:00", "en": "Bible study", "es": "Estudio bíblico", "noteEn": "", "noteEs": "", "link": "", "status": "draft" },
+  { "id": "women-tue", "day": 2, "time": "18:00", "en": "Virtuous Woman Bible Study", "es": "Estudio bíblico Mujer Virtuosa", "noteEn": "Online", "noteEs": "En línea", "link": "", "status": "draft" },
+  { "id": "prayer-thu", "day": 4, "time": "03:00", "en": "Early morning prayer", "es": "Oración de madrugada", "noteEn": "", "noteEs": "", "link": "", "status": "draft" },
+  { "id": "prayer-sat", "day": 6, "time": "03:00", "en": "Early morning prayer", "es": "Oración de madrugada", "noteEn": "", "noteEs": "", "link": "", "status": "draft" },
+  { "id": "english-sat", "day": 6, "time": "21:00", "en": "Saturday English prayer", "es": "Oración del sábado en inglés", "noteEn": "Online", "noteEs": "En línea", "link": "", "status": "draft" }
+]
