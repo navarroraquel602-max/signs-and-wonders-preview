@@ -6,49 +6,52 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // ---- Fire (drawn by the graphics chip at low size, so it stays light on phones) ----
-  const cv = document.createElement('canvas'); cv.className = 'fire'; cv.setAttribute('aria-hidden', 'true');
-  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-  const FS = `precision highp float;uniform vec2 R;uniform float T,P,L;uniform vec3 A[3];
+  // A = where the fire sits: middle, base, half the width, height. Many thin tongues of flame, not one plume.
+  const FS = `precision highp float;uniform float T,P,L;uniform vec4 A;uniform float S,G;
 vec2 h(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(h(i),f),dot(h(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h(i+vec2(0,1)),f-vec2(0,1)),dot(h(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float f=0.,a=.5;for(int i=0;i<4;i++){f+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return .5+.75*f;}
-void main(){vec3 c=vec3(0.);for(int i=0;i<3;i++){if(A[i].z<1.)continue;vec2 p=(gl_FragCoord.xy-A[i].xy)/A[i].z;float s=float(i)*7.3;
-float fl=.88+.12*sin(T*9.+s)*sin(T*5.3+s*2.);float g=length((p-vec2(0.,.5))*vec2(1.,.8));c+=vec3(1.,.36,.08)*.34*fl*P*exp(-g*1.55);
-if(abs(p.x)<1.1&&p.y>-.12&&p.y<2.6){float y=p.y/(.75+.35*P);vec2 q=vec2(p.x-L*y*y*.35,y);
-float k=fbm(vec2(q.x*2.6+s,q.y*2.1-T*2.3));float k2=fbm(vec2(q.x*6.-s,q.y*4.-T*3.6));
-q.x+=(k-.5)*.62*smoothstep(0.,.9,q.y);float w=.5*pow(max(0.,1.-q.y/1.5),.6)*(.72+.28*smoothstep(-.1,.3,q.y));
-float b=1.-abs(q.x)/max(w,.001);b=b*1.25-(1.-k)*1.05*smoothstep(-.1,1.1,q.y)-(1.-k2)*.36;b*=smoothstep(-.1,.03,q.y);b=clamp(b*1.75,0.,1.3)*min(P,1.3);
-c+=vec3(1.7*b,.95*b*b*b+.14*b*b,.2*pow(b,7.));}}
-c=1.-exp(-c*1.25);float a=clamp(max(c.r,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(c,a);}`;
-  let U = null;
-  if (gl) {
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-      U = Object.fromEntries(['R', 'T', 'P', 'L', 'A'].map(k => [k, gl.getUniformLocation(pr, k)]));
-      cv.addEventListener('webglcontextlost', () => { U = null; document.body.classList.add('no-gl'); });
-    }
+float sheet(vec2 q,float x,float y,float s){float t=T*1.15+s;
+q+=vec2(n(q*vec2(2.2,1.5)-vec2(s,t*1.5)),n(q*2.4-vec2(s+4.,t*1.7)))*vec2(.34,.22)*(.25+y);q+=vec2(n(q*5.5-vec2(s,t*3.1)),0.)*.07*(.3+y);
+float e=pow(max(0.,1.-x*x),.32)*(.62+.75*n(vec2(q.x*2.3+s,t*.55))+.4*n(vec2(q.x*5.+s,t*.9)));float v=1.-y/max(e,.02);
+float r=1.-abs(2.1*n(vec2(q.x*4.2+s,q.y*1.25-t*1.25)));float r2=1.-abs(2.1*n(vec2(q.x*8.5-s,q.y*2.6-t*2.1)));
+float d=v*1.25+(r-.72)*1.25*smoothstep(0.,.3,y)+(r2-.7)*.5*smoothstep(0.,.25,y)-.22;return clamp(d,0.,1.)*smoothstep(-.03,.03,y)*smoothstep(1.,.8,abs(x));}
+void main(){vec2 p=gl_FragCoord.xy-A.xy;float H=A.w*(.72+.28*P),a=A.z/A.w;vec2 u=vec2(p.x/A.z,p.y/H);u.x-=L*max(u.y,0.)*max(u.y,0.)*.3;vec2 q=vec2(u.x*a,u.y);
+float f=0.;if(abs(u.x)<1.05&&u.y>-.05&&u.y<1.6){f=sheet(q,u.x,u.y,S);f=max(f,.8*sheet(q*1.25+3.,u.x*1.08,u.y*1.12,S+9.));}f*=min(P,1.25);
+vec3 c=vec3(1.9*f,1.35*f*f+.12*f,1.1*pow(f,4.5));float g=exp(-length(vec2(u.x*.8,(u.y-.3)*.9))*2.1)*(.9+.1*sin(T*7.)*sin(T*4.3));
+c+=vec3(1.,.33,.06)*.42*g*P*G;c=1.-exp(-c*1.5);float al=clamp(max(c.r*.96,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(c,al);}`;
+  // Makes one drawing area for fire. Returns a function that paints it, or null if this phone can't.
+  function makeFire(name) {
+    const cv = document.createElement('canvas'); cv.className = name; cv.setAttribute('aria-hidden', 'true');
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }); if (!gl) return null;
+    const add = (pr, t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); };
+    const pr = gl.createProgram(); add(pr, gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'); add(pr, gl.FRAGMENT_SHADER, FS); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    const U = Object.fromEntries(['T', 'P', 'L', 'A', 'S', 'G'].map(k => [k, gl.getUniformLocation(pr, k)]));
+    cv.addEventListener('webglcontextlost', () => document.body.classList.add('no-gl'));
+    const me = { cv, scale: 1, spot: null, size(w, h, most) { me.scale = Math.min(.75, most / w); cv.width = Math.max(1, Math.round(w * me.scale)); cv.height = Math.max(1, Math.round(h * me.scale)); },
+      paint(t, seed) { const o = me.spot; if (!o) return; const k = me.scale; gl.viewport(0, 0, cv.width, cv.height); gl.uniform4f(U.A, o.x * k, cv.height - o.y * k, o.w * k, o.h * k); gl.uniform1f(U.T, t); gl.uniform1f(U.S, seed); gl.uniform1f(U.G, name === 'fire' ? 1 : 0); gl.uniform1f(U.P, power + flare); gl.uniform1f(U.L, lean); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
+    return me;
   }
-  if (!U) document.body.classList.add('no-gl');
+  const back = makeFire('fire'), front = makeFire('fire front');
+  if (!back || !front) document.body.classList.add('no-gl');
 
-  let host = null, altars = [], scale = 1, power = 1, flare = 0, lean = 0, leanTo = 0, seen = true;
+  let host = null, altars = [], power = 1, flare = 0, lean = 0, leanTo = 0, seen = true;
   const eye = new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; });
   function measure() {
-    if (!host) return; const r = host.getBoundingClientRect(); if (!r.width) return;
-    scale = Math.min(.6, 520 / r.width); cv.width = Math.round(r.width * scale); cv.height = Math.round(r.height * scale);
-    altars = [...host.querySelectorAll('.altar')].filter(a => a.offsetWidth).slice(0, 3).map(a => { const b = a.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height * .13, w: b.width, el: a }; });
+    if (!host) return; const r = host.getBoundingClientRect(), el = host.querySelector('.altar'); if (!r.width || !el) return;
+    const b = el.getBoundingClientRect(), x = b.left - r.left + b.width / 2, y = b.top - r.top + b.height * .1, couple = host.querySelector('.couple'), w = b.width;
+    const behind = couple && getComputedStyle(couple).visibility === 'visible'; altars = [{ x, y, w }];
+    if (back) { back.size(r.width, r.height, 560); back.spot = behind ? { x, y: y + w * .06, w: w * .53, h: couple.getBoundingClientRect().height * 1.12 } : { x, y, w: w * .43, h: w * (couple ? .8 : .72) }; }
+    if (front) { front.cv.hidden = !behind; front.spot = null; if (behind) { if (!front.cv.isConnected) couple.after(front.cv); const f = front.cv.getBoundingClientRect(); front.size(f.width, f.height, 460); front.spot = { x: b.left - f.left + w / 2, y: b.top - f.top + b.height * .07, w: w * .38, h: w * .3 }; } }
     if (paused) paint(4.2);
   }
-  function paint(t) {
-    if (!U) return; const a = new Float32Array(9); altars.forEach((o, i) => { a[i * 3] = o.x * scale; a[i * 3 + 1] = cv.height - o.y * scale; a[i * 3 + 2] = o.w * scale; });
-    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.P, power + flare); gl.uniform1f(U.L, lean); gl.uniform3fv(U.A, a); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
+  function paint(t) { back?.paint(t, 2.3); if (front?.spot) front.paint(t, 7.7); }
   const grow = new ResizeObserver(measure);
   function move() { // the fire goes to whichever page is open
     const next = document.querySelector('.page.active .hero, .page.active .page-heading, .page.active .give-hero'); if (!next) return;
-    if (next !== host) { if (host) { grow.unobserve(host); eye.unobserve(host); } host = next; host.prepend(cv); grow.observe(host); eye.observe(host); seen = true; if (!paused && !document.body.classList.contains('intro')) power = .25; }
+    if (next !== host) { if (host) { grow.unobserve(host); eye.unobserve(host); } host = next; if (back) host.prepend(back.cv); grow.observe(host); eye.observe(host); seen = true; if (!paused && !document.body.classList.contains('intro')) power = .25; }
     measure();
   }
 
@@ -64,7 +67,7 @@ c=1.-exp(-c*1.25);float a=clamp(max(c.r,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(c
   function frame(now) {
     requestAnimationFrame(frame); if (paused || document.hidden || now - last < 30) return; const dt = Math.min(3, (now - last) / 33); last = now;
     flare *= .955; lean += (leanTo - lean) * .06; leanTo *= .985; power += ((introAt && now - introAt < 700 ? .12 : 1) - power) * .045 * dt;
-    if (seen && host) { paint((now - start) / 1000); const r = host.getBoundingClientRect(); for (const a of altars) if (Math.random() < .16) ember(r.left + a.x + (Math.random() - .5) * a.w * .9, r.top + a.y - a.w * (.5 + Math.random() * .7), .9); }
+    if (seen && host) { paint((now - start) / 1000); const r = host.getBoundingClientRect(); for (const a of altars) if (Math.random() < .16) ember(r.left + a.x + (Math.random() - .5) * a.w * 1.1, r.top + a.y - a.w * Math.random() * .5, .9); }
     if (Math.random() < .05) ember(Math.random() * ec.width, ec.height + 8, 1.1);
     g.clearRect(0, 0, ec.width, ec.height); g.globalCompositeOperation = 'lighter';
     embers = embers.filter(e => (e.l -= e.d * dt) > 0 && e.y > -20);
