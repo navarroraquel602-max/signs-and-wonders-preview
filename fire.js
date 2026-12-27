@@ -79,7 +79,8 @@ c+=vec3(1.,.33,.06)*.42*g*P*G;c=1.-exp(-c*1.5);float al=clamp(max(c.r*.96,max(c.
   let letters = [];
   function split(h) {
     const text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(); let i = 0;
-    for (const word of text.split(' ')) { const w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden', 'true'); for (const ch of word) { const s = document.createElement('span'); s.className = 'ltr'; s.style.setProperty('--i', i++); const inner = document.createElement('i'); inner.textContent = ch; s.append(inner); w.append(s); } h.append(w, ' '); }
+    for (const word of text.split(' ')) { const w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden', 'true'); for (const ch of word) { const s = document.createElement('span'); s.className = 'ltr'; s.style.setProperty('--i', i++); const inner = document.createElement('i'); inner.textContent = inner.dataset.c = ch; s.append(inner); w.append(s); } h.append(w, ' '); }
+    for (const [x, y] of [[2, 14], [88, 78]]) { const s = document.createElement('b'); s.className = 'glint'; s.setAttribute('aria-hidden', 'true'); s.style.left = x + '%'; s.style.top = y + '%'; h.append(s); }
   }
   function words() {
     document.querySelectorAll('.hero h1,.page-heading h1,.give-hero h1').forEach(split); letters = [...document.querySelectorAll('.page.active .ltr')];
@@ -89,6 +90,10 @@ c+=vec3(1.,.33,.06)*.42*g*P*G;c=1.-exp(-c*1.5);float al=clamp(max(c.r*.96,max(c.
   }
   const verseText = () => say('“The fire shall ever be burning upon the altar; it shall never go out.” Leviticus 6:13 (KJV)', '“El fuego ha de arder continuamente en el altar; no se apagará.” Levítico 6:13 (RVR 1909)');
   const label = () => { $('fireToggle').textContent = paused ? say('Start motion', 'Activar movimiento') : say('Pause motion', 'Pausar movimiento'); };
+
+  // A light runs across each gold heading the first time it comes into view.
+  const glow = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { glow.unobserve(x.target); if (!paused) x.target.classList.add('shine'); } }), { threshold: .6 });
+  document.querySelectorAll('.section-head h2,.vision h2,.partner-home h2,.panel h2').forEach(h => glow.observe(h));
 
   // ---- Touch ----
   addEventListener('pointermove', e => {
