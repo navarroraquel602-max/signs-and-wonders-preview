@@ -76,6 +76,8 @@ function serviceRow(x,i){const {e,d}=upcoming(x),row=node('article','event'),day
 const titles={give:['Give','Dar'],foundation:['Foundation','Fundación'],vision:['Our vision','Nuestra visión'],connect:['Our church family','Nuestra familia de fe'],about:['About the app','Acerca de la aplicación']};
 function show(moved=true){const want=location.hash.slice(1),known=routes.some(r=>r[0]===want)||underMore.includes(want);const page=known?want:'home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));const tab=underMore.includes(page)?'more':page;document.querySelectorAll('[data-nav] a').forEach(a=>{if(a.hash==='#'+tab)a.setAttribute('aria-current',tab===page?'page':'true');else a.removeAttribute('aria-current')});
 const r=routes.find(r=>r[0]===page),name=r?t(r[1],r[2]):t(...titles[page]);document.title=(page==='home'?'':name+' · ')+'Signs and Wonders International Ministries';if(moved){scrollTo({top:0,behavior:'instant'});const h=document.querySelector('.page.active h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
+// Back and Forward sit above the bottom menu on phones and in the header on computers. It is one set, moved to fit.
+const wide=matchMedia('(min-width:900px)'),placeSteps=()=>{const s=document.querySelector('.steps');if(wide.matches)document.querySelector('.langs').before(s);else document.querySelector('.dock').prepend(s)};placeSteps();wide.addEventListener('change',placeSteps);
 const glide=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
 // Back and Forward retrace the pages you opened, like a browser. When there is nothing to retrace, they step through the pages in this order.
 const order=['home','events','watch','prayer','give','foundation','vision','connect','about'];
@@ -136,3 +138,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;in
 installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});
 addEventListener('appinstalled',()=>{document.getElementById('installPanel').hidden=true});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Keep open apps current. When a newer version is online, refresh to it, but never while someone is typing or watching a video.
+// The build writes version.json and stamps the same number on the page.
+const mine=document.documentElement.dataset.v;let newer='',touched=Date.now(),checked=0;
+const busy=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||['name','message'].some(id=>document.getElementById(id).value.trim())||!!document.querySelector('.videos iframe');
+function freshen(){let tried='';try{tried=sessionStorage.getItem('sw-tried')}catch{return}if(!newer||newer===tried||busy())return;try{sessionStorage.setItem('sw-tried',newer)}catch{return}location.reload()}
+async function checkVersion(now){if(!mine||Date.now()-checked<20000)return;checked=Date.now();try{const r=await fetch('version.json',{cache:'no-store'});const v=r.ok?(await r.json()).v:'';if(typeof v==='string'&&v&&v!==mine){newer=v;if(now||Date.now()-touched>30000)freshen()}}catch{}}
+for(const n of ['pointerdown','keydown','scroll'])addEventListener(n,()=>{touched=Date.now()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)freshen();else checkVersion(true)});addEventListener('pageshow',e=>{if(e.persisted)checkVersion(true)});addEventListener('hashchange',()=>{freshen();checkVersion(false)});
+setInterval(()=>{if(!document.hidden)checkVersion(false);if(Date.now()-touched>30000)freshen()},120000);checkVersion(true);
