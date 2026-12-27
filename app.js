@@ -16,8 +16,6 @@ const official=[
 let draft=[
 [1,21,0,'Prayer','Oración','Google Meet','Google Meet','22:00'],
 [2,3,0,'Early Morning Prayer','Oración de madrugada','Google Meet','Google Meet','04:00'],
-[2,9,0,'Bible study','Estudio bíblico','Confirm details','Confirmar detalles'],
-[2,18,0,'Virtuous Woman Bible Study','Estudio bíblico Mujer Virtuosa','Online · Confirm details','En línea · Confirmar detalles'],
 [2,21,0,'Bible Teaching','Enseñanza bíblica','Google Meet','Google Meet','22:00'],
 [3,21,0,'Prayer','Oración','Google Meet','Google Meet','22:00'],
 [4,3,0,'Early Morning Prayer','Oración de madrugada','Google Meet','Google Meet','04:00'],

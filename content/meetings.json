@@ -1,8 +1,6 @@
 [
   {"id": "prayer-mon", "day": 1, "time": "21:00", "end": "22:00", "en": "Prayer", "es": "Oración", "noteEn": "Google Meet", "noteEs": "Google Meet", "link": "https://meet.google.com/boq-tdgt-gde", "status": "confirmed"},
   {"id": "prayer-tue", "day": 2, "time": "03:00", "end": "04:00", "en": "Early Morning Prayer", "es": "Oración de madrugada", "noteEn": "Google Meet", "noteEs": "Google Meet", "link": "https://meet.google.com/boq-tdgt-gde", "status": "confirmed"},
-  {"id": "study-tue", "day": 2, "time": "09:00", "end": "", "en": "Bible study", "es": "Estudio bíblico", "noteEn": "", "noteEs": "", "link": "", "status": "draft"},
-  {"id": "women-tue", "day": 2, "time": "18:00", "end": "", "en": "Virtuous Woman Bible Study", "es": "Estudio bíblico Mujer Virtuosa", "noteEn": "Online", "noteEs": "En línea", "link": "", "status": "draft"},
   {"id": "teaching-tue", "day": 2, "time": "21:00", "end": "22:00", "en": "Bible Teaching", "es": "Enseñanza bíblica", "noteEn": "Google Meet", "noteEs": "Google Meet", "link": "https://meet.google.com/boq-tdgt-gde", "status": "confirmed"},
   {"id": "prayer-wed", "day": 3, "time": "21:00", "end": "22:00", "en": "Prayer", "es": "Oración", "noteEn": "Google Meet", "noteEs": "Google Meet", "link": "https://meet.google.com/boq-tdgt-gde", "status": "confirmed"},
   {"id": "prayer-thu", "day": 4, "time": "03:00", "end": "04:00", "en": "Early Morning Prayer", "es": "Oración de madrugada", "noteEn": "Google Meet", "noteEs": "Google Meet", "link": "https://meet.google.com/boq-tdgt-gde", "status": "confirmed"},

@@ -1,5 +1,5 @@
 // Tries the internet first so church info stays fresh. Uses the saved copy only when offline.
-const CACHE = 'sw-church-v20';
+const CACHE = 'sw-church-v21';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'firebase-config.js', 'manifest.webmanifest', 'content/approved.json', 'partner-qr.png', 'fonts/roboto-slab.woff2', 'fonts/roboto.woff2', 'icons/logo.webp', 'icons/logo-white.webp', 'icons/icon-192.png', 'flame.js', 'icons/emblem.webp', 'photos/flame.webp', 'photos/worship-m.webp', 'photos/worship-1600.webp', 'photos/pastors.webp', 'photos/kids.webp', 'photos/singer.webp', 'photos/gather.webp', 'photos/friends.webp', 'photos/laying-hands.webp', 'photos/hands.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
