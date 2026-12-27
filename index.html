@@ -178,7 +178,7 @@ const time=e=>new Date(2026,0,1,e[1],e[2]).toLocaleTimeString(t('en-US','es-US')
 function nextDate(day,h,m){const now=new Date();const local=new Date(now.toLocaleString('en-US',{timeZone:'America/Phoenix'}));let d=new Date(local.getFullYear(),local.getMonth(),local.getDate(),h,m);d.setDate(d.getDate()+(day-local.getDay()+7)%7);if(d<local)d.setDate(d.getDate()+7);return d;}
 // Next service, counted in Phoenix time.
 // One-time changes to a weekly service, from church leadership. Once the dates pass, the app goes back to the weekly times by itself.
-const changes=[{day:5,skip:[2026,11,25],to:[2026,11,24,19,0],names:['Thursday Service','Servicio del jueves'],en:'This week: service is Thursday, December 24 at 7:00 PM. There is no church on Friday, December 25.',es:'Esta semana: el servicio es el jueves 24 de diciembre a las 7:00 p.m. No hay iglesia el viernes 25 de diciembre.'}];
+const changes=[{day:5,skip:[2027,0,1],to:[2026,11,31,21,0],names:['Thursday Service','Servicio del jueves'],en:'This week: service is Thursday, December 31 at 9:00 PM. There is no service on Friday, January 1.',es:'Esta semana: el servicio es el jueves 31 de diciembre a las 9:00 p.m. No hay servicio el viernes 1 de enero.'}];
 const phoenixNow=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'}));
 // The next real date for a weekly service. "running" keeps a service on screen for the 2 hours it lasts.
 function upcoming(e,running=false){const now=phoenixNow(),grace=running?72e5:0;let d=nextDate(...e.slice(0,3));if(running){const last=new Date(d);last.setDate(last.getDate()-7);if(now-last<grace)d=last}
