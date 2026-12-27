@@ -93,7 +93,7 @@ c+=vec3(1.,.33,.06)*.42*g*P*G;c=1.-exp(-c*1.5);float al=clamp(max(c.r*.96,max(c.
 
   // A light runs across each gold heading the first time it comes into view.
   const glow = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { glow.unobserve(x.target); if (!paused) x.target.classList.add('shine'); } }), { threshold: .6 });
-  document.querySelectorAll('.section-head h2,.vision h2,.partner-home h2,.panel h2').forEach(h => glow.observe(h));
+  document.querySelectorAll('.section-head h2,.vision h2,.pastors h2,.partner-home h2,.panel h2').forEach(h => glow.observe(h));
 
   // ---- Touch ----
   addEventListener('pointermove', e => {
