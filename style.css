@@ -164,3 +164,11 @@ html{scroll-padding-top:98px}@media(min-width:900px){header .wrap{min-height:84p
 .one-link{padding-bottom:var(--sec)}.center{text-align:center}.center .btns{justify-content:center;margin:0}.split>.help{margin:0}
 .tile .ico{position:absolute;left:18px;top:18px;width:46px;height:46px;color:#ffb48f}.tile .ico svg{width:46px;height:46px;stroke-width:1.2}.tile{aspect-ratio:1/1;width:min(46vw,250px);background:radial-gradient(120% 90% at 50% 112%,#c2431f 0,#4a180b 42%,#0b0b0d 78%)}
 #fireReel .verse{margin-bottom:18px;max-width:34em}
+
+/* Home opens bright and calm, with no fire: the church logo, whole on black, inside blue and red rings. */
+.load{background:#f8f6f2}.load img{background:#000;border-radius:50%}
+.hero{background:#f8f6f2;color:var(--ink)}.hero h1,.hero .lede{text-shadow:none}.hero .lede{color:#3d3a36}@media(max-width:899px){.hero-in{gap:30px}}
+.hero .seal{width:clamp(240px,min(74vw,40svh),340px)}.hero .emblem{position:absolute;inset:16%;width:68%;background:#000;border-radius:50%}
+.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:22}.rings .thin{stroke-width:7}.rings .blue{stroke:#1557e6}.rings .red{stroke:#e3202f}
+.spin{transform-origin:200px 200px;animation:spin 40s linear infinite}.back-spin{animation-duration:56s;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.brand.calm canvas{visibility:hidden}

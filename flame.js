@@ -1,10 +1,10 @@
-// The living logo at the top of Home, and the fire that opens every other page (.open). One engine: it moves to the page on screen, so only one fire ever runs.
+// The fire that opens every page except Home (.open). Home opens with calm blue and red rings instead (.rings in style.css). One engine: it moves to the page on screen, so only one fire ever runs.
 // The living logo: Real fluid motion: heat rises off the logo's ring and letters, swirls, cools and fades.
 // The logo itself never bends. People who ask for less motion, and phones that can't draw this, see a still picture.
 (() => {
   // kind: how a page's fire behaves. embers = drifting sparks that gather around a finger, feed = heat, pace = speed, hold = grows while a finger rests on it.
   const KIND = { events: { embers: 1 }, vision: { embers: 1.2, feed: .8 }, connect: { embers: 1.2, feed: .8 }, foundation: { embers: .8 }, testimonies: { embers: .7 }, more: { embers: 1, feed: .7 }, about: { embers: .8, feed: .8 }, soaking: { embers: 1.3, feed: .6, pace: .55 }, prayer: { hold: true, feed: 1.1, embers: .4 }, watch: { embers: .7 }, daily: { feed: 1.15, embers: .5 }, care: { feed: .8, embers: .6 }, encounter: { feed: 2.4, embers: .6 } };
-  const scenes = [...document.querySelectorAll('.hero,.open')].map(el => ({ el, glyph: el.querySelector('.emblem,.sigil'), knob: el.querySelector('.fire-stop'), sign: el.matches('.open') ? 1 : 0, embers: 0, feed: 1, pace: 1, ...KIND[el.dataset.open] })), knobs = scenes.map(x => x.knob);
+  const scenes = [...document.querySelectorAll('.open')].map(el => ({ el, glyph: el.querySelector('.sigil'), knob: el.querySelector('.fire-stop'), sign: el.matches('.open') ? 1 : 0, embers: 0, feed: 1, pace: 1, ...KIND[el.dataset.open] })), knobs = scenes.map(x => x.knob);
   let now_ = scenes[0], hero = now_.el, logo = now_.glyph, held = 0;
   const hideKnobs = () => knobs.forEach(k => { k.hidden = true; });
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

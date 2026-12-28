@@ -1,4 +1,4 @@
-// The church's round logo in the header, always on fire. The flames burn behind and around the circle; the logo is drawn on top and never changed.
+// The church's round logo in the header, on fire on every page except Home. The flames burn behind and around the circle; the logo is drawn on top and never changed.
 // A touch makes them flare. It stops while the app is off screen. The page's pause button and the phone's less-motion setting leave a still flame.
 (() => {
   const brand = document.querySelector('.brand'), logo = brand.querySelector('img'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let on = window.churchFire ?? !calm.matches;
@@ -30,12 +30,15 @@ o=vec4(burn(h*1.02+big*.1)*al+vec3(.95,.34,.10)*glow*(1.-al),al+glow*(1.-al));}`
   }
   const paint = () => { gl.uniform1f(at.T, time); gl.uniform1f(at.big, big); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   function frame(now) {
-    wait = 0; if (!on || !seen || document.hidden || !ready) return; wait = requestAnimationFrame(frame); const gap = now - last; if (gap < 30) return; last = now; const dt = Math.min(.06, gap / 1000);
+    wait = 0; if (!on || !seen || document.hidden || !ready || brand.classList.contains('calm')) return; wait = requestAnimationFrame(frame); const gap = now - last; if (gap < 30) return; last = now; const dt = Math.min(.06, gap / 1000);
     time += dt; big += (want - big) * (1 - Math.exp(-dt * (want ? 14 : 2.4))); if (big > .93) want = 0; paint();
   }
   const go = () => { if (on && !wait) { last = performance.now(); wait = requestAnimationFrame(frame); } };
   for (const e of ['pointerdown', 'pointerenter', 'focus']) brand.addEventListener(e, () => { want = 1; }, { passive: true });
   addEventListener('church-fire', () => { on = window.churchFire; go(); }); document.addEventListener('visibilitychange', go); new IntersectionObserver(x => { seen = x[x.length - 1].isIntersecting; go(); }).observe(brand);
   cv.addEventListener('webglcontextlost', () => { ready = false; cv.remove(); });
+  // Home opens without fire, so the header logo rests there and burns again on every other page.
+  const home = document.getElementById('home'), rest = () => { brand.classList.toggle('calm', home.classList.contains('active')); go(); };
+  new MutationObserver(rest).observe(home, { attributes: true, attributeFilter: ['class'] }); rest();
   ready = true; brand.prepend(cv); size(); new ResizeObserver(size).observe(document.querySelector('header .wrap')); go();
 })();
