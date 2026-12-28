@@ -155,7 +155,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
 // Keep open apps current. When a newer version is online, refresh to it, but never while someone is typing or watching a video.
 // The build writes version.json and stamps the same number on the page.
 const mine=document.documentElement.dataset.v;let newer='',touched=Date.now(),checked=0;
-const busy=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||['name','message','heart','story','storyName'].some(id=>document.getElementById(id).value.trim())||!!document.querySelector('.videos iframe,#clips iframe')||soak.on;
+const busy=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||['name','message','heart','story','storyName'].some(id=>document.getElementById(id).value.trim())||!!document.querySelector('.videos iframe,#clips iframe,#pop iframe')||soak.on;
 function freshen(){let tried='';try{tried=sessionStorage.getItem('sw-tried')}catch{return}if(!newer||newer===tried||busy())return;try{sessionStorage.setItem('sw-tried',newer)}catch{return}location.reload()}
 async function checkVersion(now){if(!mine||Date.now()-checked<20000)return;checked=Date.now();try{const r=await fetch('version.json',{cache:'no-store'});const v=r.ok?(await r.json()).v:'';if(typeof v==='string'&&v&&v!==mine){newer=v;if(now||Date.now()-touched>30000)freshen()}}catch{}}
 for(const n of ['pointerdown','keydown','scroll'])addEventListener(n,()=>{touched=Date.now()},{passive:true});
