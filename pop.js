@@ -1,7 +1,8 @@
 // The pop-out video on Home: a small card that floats in the corner. A tap plays the church's own video right there, with sound.
 // The minus button shrinks it to a round button, and it stays small until the app is opened again. YouTube loads only after a tap.
+// Until then, two pictures from that same video take turns, so the card moves by itself.
 (() => {
-  const box = document.getElementById('pop'), home = document.getElementById('home'), id = 'T-GLjLjwWO0', open = box.querySelector('.pop-open'), less = box.querySelector('.pop-less');
+  const box = document.getElementById('pop'), home = document.getElementById('home'), id = 'xeXCpfptg3A', open = box.querySelector('.pop-open'), less = box.querySelector('.pop-less');
   const words = (en, es) => document.documentElement.lang === 'es' ? es : en, key = 'sw-pop';
   let small = false; try { small = sessionStorage.getItem(key) === 'small'; } catch {}
   const stop = () => { box.querySelector('iframe')?.remove(); box.classList.remove('on'); };
@@ -14,7 +15,7 @@
   open.addEventListener('click', () => {
     if (small) return set(false);
     const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&hl=' + (document.documentElement.lang || 'en');
-    f.title = words('A conversation with Apostle Danny, in Spanish', 'Una conversación con el Apóstol Danny'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.title = words('A message from Apostle Danny, in Spanish', 'Un mensaje del Apóstol Danny'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.classList.add('on'); box.append(f); f.focus();
   });
   less.addEventListener('click', () => { stop(); set(true); open.focus({ preventScroll: true }); });

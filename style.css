@@ -204,3 +204,5 @@ body:has(#home.active) .tabs{background:#fff;border-color:#dfe3e8}body:has(#home
 @media(min-width:900px){.pop,.pop.low,.pop.on{right:24px;bottom:24px;width:168px}.pop.small{width:72px}.pop.on{width:min(300px,42vh)}}
 .pop-open{font-family:Roboto,sans-serif}.pop-play{left:8px;top:8px;translate:none;width:32px;height:32px}.pop-play svg{width:19px;height:19px}.small .pop-play{left:50%;top:auto;bottom:1px;translate:-50% 0;width:20px;height:20px}.small .pop-play svg{width:13px;height:13px}
 @media(max-width:350px){.pop-words{inset-inline:2px;font-size:12px}.pop-words b{font-size:13px}}
+/* Two pictures from the video take turns with a slow zoom, so the card moves before a tap. With less motion, the first one stays. */
+.pop-open img{position:absolute;inset:0;animation:drift 5s ease-in-out infinite alternate}.pop-open img+img{opacity:0;animation:turn 3.2s steps(1) infinite,drift 5s ease-in-out infinite alternate}@keyframes turn{0%{opacity:0}50%,to{opacity:1}}
