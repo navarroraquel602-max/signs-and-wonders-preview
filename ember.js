@@ -2,7 +2,7 @@
 // It never waits for or holds back the tap, and it stays off for people who ask for less motion.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), LIFE = 1000, SIDE = 34, UP = 92, DOWN = 16;
-  const hot = '.btn,.tabs a,.nav a,.steps button,.langs button,.tier,.player,.row', skip = '[data-no-fire],.kids';
+  const hot = '.btn,.tabs a,.nav a,.round,.langs button,.tier,.player,.row', skip = '[data-no-fire],.kids';
   const cv = document.createElement('canvas'); cv.className = 'ember'; cv.setAttribute('aria-hidden', 'true');
   let gl, at = {}, on = null, wait = 0;
   const VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}';

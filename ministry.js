@@ -27,7 +27,7 @@ g.fillStyle='#0b0b0d';g.fillRect(0,0,W,H);const glow=g.createRadialGradient(W/2,
 const words=('“'+t(v[1],v[3])+'”').split(' ');let size=74,lines;for(;;size-=2){g.font='300 '+size+'px "Roboto Slab"';lines=[];let l='';for(const w of words){if(l&&g.measureText(l+' '+w).width>W-200){lines.push(l);l=w}else l=l?l+' '+w:w}lines.push(l);if(lines.length*size*1.38<760||size<34)break}
 const lh=size*1.38;let y=Math.max(150,(H-330-lines.length*lh)/2)+size;g.fillStyle='#fff';for(const l of lines){g.fillText(l,100,y);y+=lh}
 g.fillStyle='#ff8a6b';g.font='500 36px Roboto';g.fillText(t(v[0]+' (KJV)',v[2]+' (RVR 1909)'),100,y+30);
-const logo=new Image();logo.src='icons/logo-white.webp';try{await logo.decode();g.drawImage(logo,100,H-170,430,430*logo.height/logo.width)}catch{}
+const logo=new Image();logo.src='icons/emblem.webp';try{await logo.decode();g.drawImage(logo,92,H-250,190,190)}catch{}
 return new Promise(r=>c.toBlob(r,'image/png'))}
 async function shareVerse(ref,b){const v=VERSES[ref],text='“'+t(v[1],v[3])+'” '+t(v[0],v[2]),blob=await versePicture(ref),file=new File([blob],'signs-and-wonders-scripture.png',{type:'image/png'});
 if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text})}catch{}return}
