@@ -204,3 +204,5 @@ body:has(#home.active) .tabs{background:#fff;border-color:#dfe3e8}body:has(#home
 #cinemaScreen{aspect-ratio:16/9;background:#000}#cinemaScreen iframe{display:block;width:100%;height:100%;border:0}
 #cinema h2,#cinema h3,#cinemaMore{margin-inline:20px;font-family:Roboto,sans-serif}#cinema h2{margin-block:24px 0;font-size:28px;font-weight:800;color:#fff}#cinema h3{margin-block:32px 8px;font-size:17px;font-weight:500;color:#b9c0ca}
 #cinemaMore button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid #ffffff24;background:none;color:#fff;font:400 16px/1.35 Roboto,sans-serif;text-align:left;cursor:pointer}#cinemaMore b{font-size:18px;font-weight:700}#cinemaMore span{color:#b9c0ca;white-space:nowrap}
+/* The Donate button makes the top row a little too wide for a small iPhone, so everything in it sits closer there. */
+@media(max-width:389px){header .wrap{gap:4px;padding-inline:8px}.langs button{min-width:32px}}
