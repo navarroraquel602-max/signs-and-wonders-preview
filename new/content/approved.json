@@ -1,0 +1,14 @@
+{
+  "approvedAt": "2026-12-22",
+  "approvedBy": "Starting info from the original app",
+  "fields": {
+    "fridayTime": { "value": "19:00", "source": "7:00 PM" },
+    "sundayEnglishTime": { "value": "09:00", "source": "9:00 AM" },
+    "sundaySpanishTime": { "value": "11:00", "source": "11:00 AM" },
+    "address": { "value": "5136 W. Peoria Ave, Suites 104–106, Glendale, AZ 85302", "source": "5136 W. Peoria Suite 104-106 Glendale, Az 85302" },
+    "facebook": { "value": "https://www.facebook.com/profile.php?id=61588020688053", "source": "https://www.facebook.com/profile.php?id=61588020688053" },
+    "instagram": { "value": "https://www.instagram.com/signsandwondersofficial/", "source": "https://www.instagram.com/signsandwondersofficial/" },
+    "tiktok": { "value": "https://www.tiktok.com/@somossignsandwonders", "source": "https://www.tiktok.com/@somossignsandwonders" },
+    "youtube": { "value": "https://www.youtube.com/@SignsandWondersMinistries", "source": "https://www.youtube.com/@SignsandWondersMinistries" }
+  }
+}
