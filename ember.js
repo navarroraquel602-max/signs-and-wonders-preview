@@ -1,6 +1,8 @@
 // Button fire: a quick burst of flame when a button is pressed. It only draws on top of the page.
 // It never waits for or holds back the tap, and it stays off for people who ask for less motion.
 (() => {
+  const FIRE_ON_BUTTONS = false; // Off since 2026-12-29, for less fire. Change to true to bring it back.
+  if (!FIRE_ON_BUTTONS) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), LIFE = 1000, SIDE = 34, UP = 92, DOWN = 16;
   const hot = '.btn,.tabs a,.nav a,.round,.langs button,.tier,.player,.row', skip = '[data-no-fire],.kids,#home';
   const cv = document.createElement('canvas'); cv.className = 'ember'; cv.setAttribute('aria-hidden', 'true');
