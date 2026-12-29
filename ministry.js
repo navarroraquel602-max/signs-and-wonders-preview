@@ -13,7 +13,7 @@ document.querySelectorAll('.today').forEach(e=>e.textContent=d[0].toUpperCase()+
 const share=()=>{const box=node('div','btns');for(const [cls,text,act] of [['btn hot',t('Share this scripture','Compartir este versículo'),shareVerse],['btn line',t('Copy','Copiar'),copyVerse]]){const b=node('button',cls,text);b.type='button';b.onclick=()=>act(x.ref,b);box.append(b)}return box};
 const part=(cls,label,...kids)=>{const p=node('article',cls);p.append(node('p','tag',label),...kids.filter(Boolean));return p};
 const lead=w[1].split(/(?<=[.!?”])\s+/).slice(0,2).join(' ');
-put('fireReel',quote(x.ref),go('#daily',t('Read today’s devotional and prayer','Leer el devocional y la oración de hoy')));;
+put('dailyReel',quote(x.ref),go('#daily',t('Read today’s devotional and prayer','Leer el devocional y la oración de hoy')));;
 const read=node('div','read');read.append(node('h2','',w[0]),node('p','lede',w[1]),node('h3','',t('Pray this today','Ora esto hoy')),node('p','lede say-it',w[2]),node('p','keep',w[3]),waiting(x)||'');
 const top=node('div');top.append(quote(x.ref,true),share());put('dailyFull',top,read)}
 async function copyVerse(ref,b){const v=VERSES[ref],was=b.textContent;try{await navigator.clipboard.writeText('“'+t(v[1],v[3])+'”\n'+t(v[0]+' (KJV)',v[2]+' (RVR 1909)'));b.textContent=t('Copied','Copiado')}catch{b.textContent=t('Could not copy','No se pudo copiar')}setTimeout(()=>b.textContent=was,1800)}
