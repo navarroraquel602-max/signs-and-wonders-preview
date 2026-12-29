@@ -191,6 +191,24 @@ html{scroll-padding-top:98px}@media(min-width:900px){header .wrap{min-height:84p
 /* Names in lists are bold, like the headlines. Scripture keeps its own quiet letters. */
 .row b,.clip b,.slot summary b,.jesus .slot summary b,.soon b,#next>div>b,.thanks p,.read .keep{font-weight:700}.face{font-weight:500}.tier strong,.count strong,.date b{font-weight:800}.way span{font-weight:500}.thanks p{font-size:clamp(21px,2.4vw,28px)}
 
+/* PAGE TOPS: a church photo with the words over it, or a clean white top with a big headline. */
+.open{background:#fff;color:var(--ink)}.open .head{pointer-events:auto;padding-top:54px;padding-bottom:26px}.open:after{left:50%;right:auto;bottom:0;width:72px;height:4px;border-radius:2px;translate:-50% 0}.open .head h1{font-size:clamp(35px,9.6vw,64px);line-height:1.08;text-shadow:none}.open .head .lede{color:#4b545e;font-size:18px;text-shadow:none}.open .back{color:var(--rust)}.open .pend{color:var(--quiet)}
+.open.photo{background:#0c0f13;color:#fff}.open.photo:after{left:0;width:100%;height:5px;border-radius:0;translate:none}.open.photo .head{justify-items:start;text-align:left;margin-top:-92px;padding-top:0;padding-bottom:32px}.open.photo .head h1{text-shadow:0 1px 14px #000a}.open.photo .head .lede{color:#eef1f5;text-shadow:0 1px 10px #000c}
+.open-pic{position:relative;height:min(92vw,50svh);overflow:hidden}.open-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.open-pic:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0c0f1300,#0c0f13d9 68%,#0c0f13)}
+.open.photo .back{color:#fff;position:fixed;position:absolute;top:calc(-1*min(92vw,50svh) + 98px);background:#0c0f13a6;padding:0 14px 0 10px;border-radius:22px;left:12px}
+[data-open=events] img{object-position:38% 0}[data-open=watch] img{object-position:42% 30%}[data-open=prayer] img{object-position:92% 0}[data-open=connect] img{object-position:46% 0}
+@media(min-width:900px){.open .head{padding-top:84px;padding-bottom:44px}.open.photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:440px}.open-pic{order:2;height:100%;max-height:560px}.open-pic:after{inset:0 60% 0 0;background:linear-gradient(90deg,#0c0f13,#0c0f1300)}.open.photo .head{margin:0;padding-block:60px;padding-left:max(var(--gut),calc((100vw - 1200px)/2 + var(--gut)));max-width:none}.open.photo .back{top:14px;left:max(var(--gut),calc((100vw - 1200px)/2 + var(--gut) - 10px));background:none;padding:0}}
+/* Middle headlines, soft gray bands, rounded pictures with a light shadow. */
+.page:not(#home,#give,#soaking) :is(.sec,.prayer-call,.grow,.film-words)>h2,.film-words h2{font-size:clamp(28px,7vw,42px)}
+#events .sec>h2,#connect #photos>h2,.film-words,.room,.together>div,.revival>h2{text-align:center}.film-words .wrap{padding-block:46px 6px}.film-words h2{margin-bottom:10px}.film-words .lede{margin-inline:auto}.film-words .btns,.room .btns{justify-content:center}
+.btn{min-height:48px;padding-inline:26px}.btn.hot{box-shadow:0 8px 20px #1666f038}#give .btn.hot{box-shadow:none}
+#videos iframe,.photos img{border-radius:12px}#videos>*{border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #1d23292e}.photos{column-gap:12px}.photos img{margin-bottom:12px}
+/* The request forms sit in a steel blue panel. */
+#prayer .paper,#testimonies .paper{background:linear-gradient(#54708f,#3d556f);color:#fff}#prayer .paper h2,#testimonies .paper h2{text-align:center;color:#fff}:is(#prayer,#testimonies) .paper :is(.lede,.small,.subtle,label){color:#fff}:is(#prayer,#testimonies) .paper .lede{text-align:center;margin-inline:auto}:is(#prayer,#testimonies) .paper :is(input:not([type=checkbox]),select,textarea){background:#fff;color:#1d2329;border:1px solid #fff;border-radius:6px}:is(#prayer,#testimonies) .paper form .btn{display:flex;width:100%;background:#1259d8;border-color:#1259d8}
+.page:not(.dark) .open:not(.photo)+.wrap{margin-top:20px}.pray{max-width:760px}.page.dark .open:after{display:none}
+/* The church's closing band, in blue. */
+footer,.inside footer{background:linear-gradient(100deg,#1b5fd0,#1b3f86)}footer,.inside footer .slim a{color:#fff}
+
 /* PARTNER PAGE: it keeps its own look (2026-12-29): warm paper, black, orange, slab letters. Only this page. */
 #give{--ink:#0f0f0f;--ivory:#f5f0e9;--line:#dcd4ca;--quiet:#5b534b;--orange:#ec5c39;--rust:#ad3a1b;--serif:"Roboto Slab",Rockwell,Georgia,serif;color:var(--ink);background:url(icons/grain.webp) 0 0/220px auto,var(--ivory)}
 #give :is(h1,h2,h3){font-family:var(--serif);font-weight:400;letter-spacing:-.018em}
