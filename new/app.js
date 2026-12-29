@@ -124,8 +124,8 @@ document.querySelector('.tiers').addEventListener('click',e=>{const b=e.target.c
 document.getElementById('other').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+/,'')};
 document.getElementById('otherAmount').onsubmit=e=>{e.preventDefault();const n=Number(document.getElementById('other').value),say=document.getElementById('otherNote');say.textContent=n?'':t('Type an amount first.','Primero escribe una cantidad.');if(!n)return document.getElementById('other').focus();document.getElementById('other').blur();tier=null;other=n;openPartner(e.currentTarget)};
 // Church numbers. Services and calls are counted from the schedule in this file. Videos: the count on the church's YouTube channel page, typed by hand.
-const YOUTUBE_VIDEOS=145,YEARS=4; // checked 2026-12-29; the church started 4 years ago, raise YEARS each year
-{const count={years:YEARS,services:official.length,calls:draft.filter(m=>m.status==='confirmed').length,languages:2,videos:YOUTUBE_VIDEOS};document.querySelectorAll('[data-count]').forEach(x=>x.textContent=count[x.dataset.count])}
+const YOUTUBE_VIDEOS=145,YEARS=4,FACEBOOK_FOLLOWERS=245; // checked 2026-12-29; the church started 4 years ago, raise YEARS each year
+{const count={years:YEARS,services:official.length,calls:draft.filter(m=>m.status==='confirmed').length,languages:2,videos:YOUTUBE_VIDEOS,followers:FACEBOOK_FOLLOWERS};document.querySelectorAll('[data-count]').forEach(x=>x.textContent=count[x.dataset.count])}
 document.getElementById('menuClose').onclick=()=>{if(at>0)history.back();else location.hash='home'};
 // The vision lights up phrase by phrase as you read down. The Home doors open wider as they come into view.
 const lit=[...document.querySelectorAll('.lit span')],doors=document.querySelector('.door');let drawn=false;
